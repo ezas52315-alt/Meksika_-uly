@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Джек Лондон - Мексика Ұлы | Сурет + Артқа қайту</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0500;
+            font-family: 'Segoe UI', 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card {
+            max-width: 1000px;
+            width: 100%;
+            background: #1a130e;
+            border-radius: 32px;
+            border: 1px solid #e63a2e;
+            overflow: hidden;
+            box-shadow: 0 20px 35px black;
+        }
+        .battery-panel {
+            background: #0c0805;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 3px solid #e63a2e;
+        }
+        .battery-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .battery-img {
+            position: relative;
+            width: 210px;
+            height: 80px;
+        }
+        .battery-case {
+            width: 100%;
+            height: 100%;
+            background: #2a241e;
+            border-radius: 16px;
+            border: 3px solid #ccc;
+            overflow: hidden;
+        }
+        .battery-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #2ecc40, #27ae60);
+            transition: width 0.3s;
+        }
+        .battery-cap {
+            position: absolute;
+            right: -12px;
+            top: 22px;
+            width: 14px;
+            height: 36px;
+            background: #bbb;
+            border-radius: 4px;
+            border: 2px solid #eee;
+        }
+        .percent {
+            font-size: 28px;
+            font-weight: bold;
+            background: #221a14;
+            padding: 6px 16px;
+            border-radius: 50px;
+            color: #ffcd94;
+            font-family: monospace;
+        }
+        .content {
+            padding: 25px;
+        }
+        /* БАСТЫ БЕТ: екі бағанды макет */
+        .start-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+            justify-content: center;
+        }
+        .info-col {
+            flex: 2;
+            min-width: 250px;
+            text-align: center;
+            background: #0e0a07;
+            padding: 20px;
+            border-radius: 28px;
+        }
+        .image-col {
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+        }
+        .image-col img {
+            max-width: 100%;
+            border-radius: 28px;
+            border: 3px solid #e63a2e;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        .header-info h1 {
+            color: #ffb347;
+            font-size: 32px;
+        }
+        .header-info h2 {
+            color: #e6b87e;
+            font-size: 22px;
+            margin: 8px 0;
+        }
+        .author {
+            background: #2c211b;
+            display: inline-block;
+            padding: 4px 20px;
+            border-radius: 40px;
+            color: #ffdd99;
+            margin: 10px 0;
+        }
+        .char-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 15px 0 20px;
+        }
+        .char {
+            background: #2c1f18;
+            padding: 5px 18px;
+            border-radius: 30px;
+            border: 1px solid #a55338;
+            font-weight: bold;
+            color: #ffcf9a;
+        }
+        button {
+            background: #b64528;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            margin: 8px;
+            box-shadow: 0 3px 0 #5e2213;
+            transition: 0.05s linear;
+        }
+        button:active {
+            transform: translateY(2px);
+        }
+        .btn-green {
+            background: #2e7d32;
+            box-shadow: 0 3px 0 #1c501f;
+        }
+        .btn-brown {
+            background: #6b3a2a;
+            box-shadow: 0 3px 0 #3e2017;
+        }
+        .btn-back {
+            background: #4a5a6a;
+            box-shadow: 0 3px 0 #2a3a48;
+        }
+        .question-area {
+            margin-top: 20px;
+            background: #1b140f;
+            padding: 20px;
+            border-radius: 28px;
+        }
+        .q-text {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffefcf;
+            border-left: 6px solid #e63a2e;
+            padding-left: 18px;
+            margin-bottom: 25px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .opt {
+            background: #2c221c;
+            padding: 12px 18px;
+            border-radius: 60px;
+            color: #f7e2cd;
+            cursor: pointer;
+            border: 1px solid #7a4a34;
+        }
+        .opt:hover {
+            background: #a0522d;
+        }
+        .match-row, .order-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .match-left {
+            flex: 1;
+            background: #2c211b;
+            padding: 10px;
+            border-radius: 40px;
+            color: white;
+            text-align: center;
+        }
+        select {
+            background: #3d2a1f;
+            color: white;
+            padding: 10px;
+            border-radius: 40px;
+            border: none;
+            flex: 1;
+        }
+        input {
+            background: #2b201a;
+            border: 1px solid #b85c2e;
+            padding: 12px;
+            border-radius: 60px;
+            color: white;
+            width: 100%;
+        }
+        .feedback {
+            background: #221a14;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 40px;
+            text-align: center;
+            color: #f5bc70;
+        }
+        .next-btn {
+            width: 100%;
+            margin-top: 20px;
+            background: #2e7d32;
+        }
+        .flash {
+            animation: redFlash 0.2s 2;
+        }
+        @keyframes redFlash {
+            0% { background-color: #ff4411; }
+            100% { background-color: #2a1e16; }
+        }
+        footer {
+            font-size: 12px;
+            text-align: center;
+            padding: 12px;
+            color: #b5825a;
+            border-top: 1px solid #2c1f18;
+        }
+        .back-btn-container {
+            margin-top: 15px;
+            text-align: center;
+        }
+        @media (max-width: 700px) {
+            .battery-img { width: 150px; height: 55px; }
+            .q-text { font-size: 18px; }
+            .start-layout { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="battery-panel">
+        <span style="color:#f9e0a0; font-weight: bold;">🔋 ҚУАТ / BATTERY</span>
+        <div class="battery-box">
+            <div class="battery-img">
+                <div class="battery-case"><div class="battery-fill" id="batteryFill"></div></div>
+                <div class="battery-cap"></div>
+            </div>
+            <div class="percent" id="percentVal">0%</div>
+        </div>
+    </div>
+    <div class="content" id="mainContent"></div>
+    <footer>⚡ Әр дұрыс = +3.33% | Қате → дыбыс | 📖 Болмыс → мәтін + қол шапалақ</footer>
+</div>
+
+<script>
+    // ---------------------------- 30 СҰРАҚ ----------------------------
+    const allQuestions = [
+        { type:"mcq", text:"Ривераның қарсыласы кім?", opts:["Майкл Келли","Спайдер Хонерти","Дэнни Уорд","Роберт"], correct:"Дэнни Уорд" },
+        { type:"mcq", text:"Көрермендер Ривераны неге сенімсіз қарады?", opts:["Кешікті","Өте жас әрі әлжуаз","Атақсыз","Бұрын жеңілген"], correct:"Өте жас әрі әлжуаз" },
+        { type:"mcq", text:"Дэнни не үшін айқасады?", opts:["Мексика","Ата-анасы","Ақша","Ривераны өлтіру"], correct:"Ақша" },
+        { type:"mcq", text:"Ривера есіндегі бірінші ащы көрініс?", opts:["Мереке","Аш жұмысшылар мен солдаттар","Ринг","Дэнни жеңісі"], correct:"Аш жұмысшылар мен солдаттар" },
+        { type:"mcq", text:"Ата-анасын қалай тапты?", opts:["Тірідей","Парша-парша","Жерленген","Өртте"], correct:"Парша-парша" },
+        { type:"mcq", text:"Дэнни бірінші раундта қандай көңіл-күйде?", opts:["Қорқыныш","Құрмет","Кек, мысқыл","Достық"], correct:"Кек, мысқыл" },
+        { type:"mcq", text:"Дэннидің дене бітімі?", opts:["Әлжуаз","Серіппедей бұлшық ет","Семіз","Ауру"], correct:"Серіппедей бұлшық ет" },
+        { type:"mcq", text:"Ривераның қай қасиетін байқамады?", opts:["Әдемі дене","Кең кеуде, төзім","Ұзын бой","Шашы"], correct:"Кең кеуде, төзім" },
+        { type:"mcq", text:"Бірінші раундта Дэнниді қалай жықты?", opts:["Апперкот","Серпе сол қол","Шынтақ","Баспен"], correct:"Серпе сол қол" },
+        { type:"mcq", text:"Келли не ұсынды?", opts:["Жеңілу","Мексикаға қайту","Келісімшарт","Атақ"], correct:"Жеңілу" },
+        { type:"mcq", text:"Ривера соңында не істеді?", opts:["Жеңілді","Нокаутқа түсірді","Төреші көтерді","Ринг тастады"], correct:"Нокаутқа түсірді" },
+        { type:"mcq", text:"Басты кейіпкер?", opts:["Дэнни","Ривера","Роберт","Келли"], correct:"Ривера" },
+        { type:"mcq", text:"Ривера не үшін айқасады?", opts:["Ақша","Мексика революциясы","Даңқ","Өш"], correct:"Мексика революциясы" },
+        { type:"mcq", text:"Қай раундта екі рет оңдырмай соққы?", opts:["5","10","14","17"], correct:"10" },
+        { type:"match", text:"Кейіпкерлерді сәйкестендір:", pairs:[{left:"Дэнни Уорд",match:"қарсылас"},{left:"Майкл Келли",match:"пара ұсынады"},{left:"Спайдер Хонерти",match:"секундант"}], correctMap:{"Дэнни Уорд":"қарсылас","Майкл Келли":"пара ұсынады","Спайдер Хонерти":"секундант"} },
+        { type:"open", text:"Ривера қай революция үшін күресті?", correct:"Мексика революциясы" },
+        { type:"open", text:"Анасын қандай күйде көрді?", correct:"басы ғана көрініп жатқан" },
+        { type:"order", text:"Оқиғаларды ретпен қой:", items:["Мазақтау","Бірінші нокаут","Пара ұсыну","Жеңіс"], correctOrder:["Мазақтау","Бірінші нокаут","Пара ұсыну","Жеңіс"] },
+        { type:"mcq", text:"Ривераның жасы?", opts:["16","18","20","22"], correct:"18" },
+        { type:"mcq", text:"Төрешінің аты?", opts:["Билл","Джон","Майк","Ричи"], correct:"Билл" },
+        { type:"mcq", text:"Ривера бұрышына жалғыз барды, себебі?", opts:["Секундант қарсы","Құттықтаған жоқ","Шаршады","Роберт шақырды"], correct:"Құттықтаған жоқ" },
+        { type:"mcq", text:"Дэнни неге тізерледі?", opts:["Шаршау","Жарақат","Нокауттан ес жинау","Көрсетілім"], correct:"Нокауттан ес жинау" },
+        { type:"mcq", text:"Ривера Дэнниді қалай мұрттай ұшырды?", opts:["Шынтақ","Иек астынан","Баспен","Айналма"], correct:"Иек астынан" },
+        { type:"mcq", text:"Ривера нешінші раундта репортерлерге түсті?", opts:["3","5","7","9"], correct:"7" },
+        { type:"mcq", text:"Төреші кімнің қолын көтерді?", opts:["Дэнни","Ривера","Роберт","Ешкім"], correct:"Ривера" },
+        { type:"mcq", text:"Ривераның қозғаушы күші?", opts:["Атақ","Революция","Ақша","Өш"], correct:"Революция" },
+        { type:"mcq", text:"Келли қай раундта пара ұсынды?", opts:["14","10","7","12"], correct:"14" },
+        { type:"mcq", text:"Джек Лондон ұлты?", opts:["Англия","АҚШ","Мексика","Канада"], correct:"АҚШ" },
+        { type:"mcq", text:"Ривера қанша жауынгердің қолдауын сезді?", opts:["Ешкім","Мың","Он мың","Жүз"], correct:"Ешкім" }
+    ];
+    
+    let currentQ = 0, answered = false, correctCount = 0, totalQ = 30;
+    let audioCtx = null;
+    
+    function playError() {
+        try {
+            if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.frequency.value = 560;
+            gain.gain.value = 0.15;
+            osc.start();
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
+            osc.stop(audioCtx.currentTime + 0.4);
+            if(audioCtx.state === 'suspended') audioCtx.resume();
+        } catch(e) { console.warn(e); }
+    }
+
+    function updatePercentUI() {
+        let p = (correctCount / totalQ) * 100;
+        document.getElementById('batteryFill').style.width = p + '%';
+        document.getElementById('percentVal').innerText = Math.floor(p) + '%';
+    }
+
+    // Болмыс жаңа бетте (тек мәтін + қол шапалақ, бірақ артқа қайту батырмасы бар)
+    function openBolmysText() {
+        const bolmysText = `═══════════════════════════
+🥊 РИВЕРАНЫҢ БОЛМЫСЫ 🥊
+
+Ол — тоғыз толқынның астында қайыспаған темір.
+Әрбір соққы — туған жерге махаббат.
+Аштық, жетімдік, қорлық — бәрін басынан өткерді.
+Бірақ принципіне қиянат жасамады.
+Көзі — әділдік оты.
+Дэнни ақша үшін, Ривера — Мексика үшін.
+Ең ауыр сәтте салқынқандылығын жоғалтпады.
+Халықтың немқұрайлылығы, төрешінің әділетсіздігі — оны тоқтата алмады.
+Ривера — жеңіске деген ерік, төзім, намыс.
+
+═══════════════════════════
+Бокс алаңында он мың адам оны қолдамады,
+қуанбады, қол соқпады.
+
+Ендеше, Ривера сияқты рухты қаһарманға
+БІЗ ҚОЛ СОҒАЙЫҚ! 👊`;
+
+        const content = `<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Ривера болмысы</title><style>
+body{background:#0a0500;font-family:'Courier New';display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px;}
+.box{max-width:750px;background:#0f0b08;border-left:8px solid #e6392e;padding:28px;border-radius:28px;color:#fae6c3;}
+#tw{font-size:1.2rem;white-space:pre-wrap;line-height:1.5;margin-bottom:20px;}
+.button-group{display:flex;gap:15px;justify-content:center;margin-top:15px;flex-wrap:wrap;}
+.clap-btn{background:#6b3a2a;border:none;padding:10px 25px;border-radius:60px;font-size:1rem;font-weight:bold;color:white;cursor:pointer;}
+.back-btn{background:#4a5a6a;border:none;padding:10px 25px;border-radius:60px;font-size:1rem;font-weight:bold;color:white;cursor:pointer;}
+</style></head>
+<body><div class="box"><div id="tw"></div><div class="button-group">
+<button id="clapBtn" class="clap-btn">👏 ҚОЛ ШАПАЛАҚ 👏</button>
+<button id="backBtn" class="back-btn">🔙 БАСТЫ БЕТКЕ ҚАЙТУ</button>
+</div></div>
+<script>
+const fullText = \`${bolmysText}\`;
+let i=0; const twDiv=document.getElementById('tw');
+function type(){ if(i<fullText.length){ twDiv.innerHTML+=fullText.charAt(i); i++; setTimeout(type,28); } }
+type();
+document.getElementById('clapBtn').onclick=()=>{
+    alert("🎉 Рахмет! Ривера рухы мың жасасын! 🎉");
+};
+document.getElementById('backBtn').onclick=()=>{
+    window.close();
+    alert("Басты бетке оралу үшін негізгі тережені қайта ашыңыз.");
+};
+<\/script>
+</body>
+</html>`;
+        let win = window.open();
+        if(win){
+            win.document.write(content);
+            win.document.close();
+        } else alert("Жаңа вкладка бұғатталған, рұқсат етіңіз");
+    }
+
+    // Артқа қайту функциясы
+    function goBackToStart() {
+        currentQ = 0;
+        correctCount = 0;
+        updatePercentUI();
+        showStart();
+    }
+
+    // Басты бет суретпен + автор + атау
+    function showStart() {
+        document.getElementById('mainContent').innerHTML = `
+            <div class="start-layout">
+                <div class="info-col">
+                    <div class="header-info">
+                        <h1>«МЕКСИКА ҰЛЫ»</h1>
+                        <div class="author">✍️ ДЖЕК ЛОНДОН</div>
+                        <h2>🎭 Бас кейіпкерлер:</h2>
+                        <div class="char-list">
+                            <span class="char">🥊 Ривера</span>
+                            <span class="char">💥 Дэнни Уорд</span>
+                            <span class="char">💰 Майкл Келли</span>
+                            <span class="char">🛡️ Спайдер</span>
+                            <span class="char">🗣️ Роберт</span>
+                        </div>
+                        <div>
+                            <button id="startTest" class="btn-green">⚡ ТЕСТІ БАСТАУ (30 сұрақ)</button>
+                            <button id="bolmysBtn" class="btn-brown">📖 РИВЕРА БОЛМЫСЫ (жаңа бет)</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="image-col">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeS2bjBnjuEGfYi2Y3CJ5IlnQKPnoGRlN2IQ&s" 
+                         alt="Джек Лондон - Мексика Ұлы" 
+                         onerror="this.src='https://cdn.pixabay.com/photo/2017/08/06/00/19/boxing-2587500_640.jpg'">
+                </div>
+            </div>
+        `;
+        document.getElementById('startTest')?.addEventListener('click', ()=>{
+            currentQ = 0; correctCount = 0; updatePercentUI(); renderQuestion();
+        });
+        document.getElementById('bolmysBtn')?.addEventListener('click', ()=>{ openBolmysText(); });
+    }
+
+    function renderQuestion() {
+        if(currentQ >= totalQ) {
+            document.getElementById('mainContent').innerHTML = `<div style="background:#221a14; padding:30px; border-radius: 32px; text-align:center;">
+                <h2 style="color:gold;">✅ ТЕСТ АЯҚТАЛДЫ ✅</h2>
+                <p style="color:white; font-size:20px;">Сіз ${correctCount}/${totalQ} дұрыс жауап бердіңіз. Заряд ${Math.floor((correctCount/totalQ)*100)}%</p>
+                <button id="restartAll" class="btn-green">🔄 Қайта бастау</button>
+                <button id="bolmysEnd" class="btn-brown">📖 Ривера болмысы</button>
+                <div class="back-btn-container"><button id="backToHome" class="btn-back">🔙 Артқа қайту (басты бетке)</button></div>
+            </div>`;
+            document.getElementById('restartAll')?.addEventListener('click', ()=>{ currentQ=0; correctCount=0; updatePercentUI(); showStart(); });
+            document.getElementById('bolmysEnd')?.addEventListener('click', ()=>{ openBolmysText(); });
+            document.getElementById('backToHome')?.addEventListener('click', ()=>{ goBackToStart(); });
+            return;
+        }
+        const q = allQuestions[currentQ];
+        answered = false;
+        let html = `<div style="background:#1b140f; border-radius: 28px; padding: 20px;">
+            <div style="display:flex; justify-content:space-between; color:#f5bc70; margin-bottom:15px;">
+                <span>⚡ Сұрақ ${currentQ+1}/${totalQ}</span>
+                <span>✅ ${correctCount} дұрыс</span>
+                <span>🔋 ${Math.floor((correctCount/totalQ)*100)}%</span>
+            </div>
+            <div class="q-text">${q.text}</div>
+            <div id="optionsBlock" class="options"></div>
+            <div class="feedback" id="fbMsg"></div>
+            <div class="back-btn-container"><button id="backToHomeDuring" class="btn-back">🔙 Артқа қайту (басты бетке)</button></div>
+        </div>`;
+        document.getElementById('mainContent').innerHTML = html;
+        const optsDiv = document.getElementById('optionsBlock');
+        document.getElementById('backToHomeDuring')?.addEventListener('click', ()=>{ goBackToStart(); });
+        
+        if(q.type === 'mcq') {
+            q.opts.forEach(opt => {
+                let btn = document.createElement('div'); btn.className = 'opt'; btn.innerText = opt;
+                btn.onclick = () => { if(answered) return;
+                    if(opt === q.correct) { correctCount++; updatePercentUI(); showFeedback(true); answered=true; }
+                    else { playError(); showFeedback(false); answered=true; }
+                    if(answered) addNextButton();
+                };
+                optsDiv.appendChild(btn);
+            });
+        } else if(q.type === 'match') {
+            let matchHtml = '';
+            q.pairs.forEach(p => {
+                matchHtml += `<div class="match-row"><div class="match-left">${p.left}</div><select class="match-sel" data-key="${p.left}"><option value="">--таңда--${Object.values(q.correctMap).map(v=>`<option value="${v}">${v}</option>`).join('')}</select></div>`;
+            });
+            optsDiv.innerHTML = matchHtml;
+            let checkBtn = document.createElement('button'); checkBtn.innerText = 'Тексеру'; checkBtn.style.marginTop = '15px';
+            checkBtn.onclick = () => {
+                if(answered) return;
+                let selMap = {};
+                document.querySelectorAll('.match-sel').forEach(sel => selMap[sel.dataset.key] = sel.value);
+                let ok = true;
+                for(let k in q.correctMap) if(selMap[k] !== q.correctMap[k]) ok=false;
+                if(ok) { correctCount++; updatePercentUI(); showFeedback(true); answered=true; }
+                else { playError(); showFeedback(false); answered=true; }
+                addNextButton();
+            };
+            optsDiv.appendChild(checkBtn);
+        } else if(q.type === 'open') {
+            let inp = document.createElement('input'); inp.placeholder = 'Жауабыңызды жазыңыз';
+            optsDiv.appendChild(inp);
+            let sub = document.createElement('button'); sub.innerText = 'Жауап беру';
+            sub.onclick = () => {
+                if(answered) return;
+                if(inp.value.trim().toLowerCase() === q.correct.toLowerCase()) { correctCount++; updatePercentUI(); showFeedback(true); }
+                else { playError(); showFeedback(false); }
+                answered=true; addNextButton();
+            };
+            optsDiv.appendChild(sub);
+        } else if(q.type === 'order') {
+            let ordHtml = '<div>Рет нөмірін таңдаңыз (1,2,3,4):</div>';
+            q.items.forEach((it,idx) => {
+                ordHtml += `<div class="order-item"><span style="width:30px;">${idx+1}.</span><select class="order-sel" data-item="${it}"><option value="">рет</option>${q.items.map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select><span style="color:white; margin-left:8px;">${it}</span></div>`;
+            });
+            optsDiv.innerHTML = ordHtml;
+            let chk = document.createElement('button'); chk.innerText = 'Ретті тексер';
+            chk.onclick = () => {
+                if(answered) return;
+                let user = [];
+                document.querySelectorAll('.order-sel').forEach(sel => { let val = parseInt(sel.value); if(val>0) user[val-1] = sel.dataset.item; });
+                let ok = user.length === q.correctOrder.length && user.every((v,i)=> v === q.correctOrder[i]);
+                if(ok) { correctCount++; updatePercentUI(); showFeedback(true); }
+                else { playError(); showFeedback(false); }
+                answered=true; addNextButton();
+            };
+            optsDiv.appendChild(chk);
+        }
+        
+        function addNextButton() {
+            if(document.querySelector('.next-btn')) return;
+            let next = document.createElement('button'); next.innerText = '⏩ Келесі сұрақ'; next.className = 'next-btn';
+            next.onclick = () => { currentQ++; renderQuestion(); };
+            document.querySelector('#mainContent .feedback').insertAdjacentElement('afterend', next);
+        }
+        function showFeedback(correct) {
+            let fb = document.getElementById('fbMsg');
+            if(correct) fb.innerHTML = '✅ Дұрыс! +3.33% заряд';
+            else { fb.innerHTML = '❌ Қате! Қуат толмады, дыбыс естілді'; document.querySelector('.battery-case')?.classList.add('flash'); setTimeout(()=>document.querySelector('.battery-case')?.classList.remove('flash'),400); }
+        }
+    }
+    
+    showStart();
+</script>
+</body>
+</html>
